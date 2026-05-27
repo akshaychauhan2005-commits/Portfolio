@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshay — Creative Designer & Motion Artist</title>
+  <meta name="description" content="Akshay is a Delhi-based multidisciplinary creative specializing in graphic design, motion graphics, VFX, and cinematic video editing." />
+  <meta name="keywords" content="graphic designer, motion graphics, VFX, video editing, logo design, Delhi, freelancer" />
+  <meta property="og:title" content="Akshay — Creative Designer & Motion Artist" />
+  <meta property="og:description" content="Premium creative portfolio — Graphic Design, Motion Graphics, VFX & Video Editing." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== PAGE LOADER ========== -->
+<div id="page-loader">
+  <div class="loader-logo">AK<span>.</span></div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ========== CUSTOM CURSOR ========== -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ========== BACK TO TOP ========== -->
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">AK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== MOBILE MENU ========== -->
+<div id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <!-- Particle canvas background -->
+  <canvas id="hero-canvas" class="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  <div class="hero-noise"></div>
+
+  <!-- Gradient blobs -->
+  <div style="position:absolute;top:20%;left:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,43,0.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;animation:glowPulse 6s ease infinite;"></div>
+  <div style="position:absolute;bottom:10%;right:5%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,43,0.04) 0%,transparent 70%);border-radius:50%;pointer-events:none;animation:glowPulse 8s ease infinite 2s;"></div>
+
+  <div class="container" style="position:relative;z-index:2;width:100%;">
+    <div class="hero-inner">
+
+      <!-- Left: Text content -->
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="dot"></span>
+          Available for freelance work
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="line"><span class="word">Creative</span></span>
+          <span class="line"><span class="word accent">Designer</span></span>
+          <span class="line"><span class="word">& Motion</span></span>
+        </h1>
+
+        <p class="hero-subtext">
+          Crafting cinematic visual experiences through graphic design, motion graphics,
+          VFX & video editing. Based in Delhi, available worldwide.
+        </p>
+
+        <div class="hero-actions">
+          <a href="portfolio.html" class="btn btn-primary">
+            View Portfolio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn-outline">Contact Me</a>
+        </div>
+
+        <div class="hero-socials">
+          <p class="hero-socials-label">Follow me on</p>
+          <div class="hero-socials-row">
+            <!-- Replace # with actual social links -->
+           
+            <a href="https://www.behance.net/akshaychauhan66" class="social-icon" aria-label="Behance">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7.803 5.731c.589 0 1.119.051 1.605.155.483.103.895.273 1.243.508.343.235.611.547.804.938.189.387.286.869.286 1.443 0 .619-.14 1.138-.421 1.551-.283.414-.7.753-1.256 1.014.756.218 1.317.601 1.689 1.148.374.549.557 1.207.557 1.976 0 .625-.12 1.161-.359 1.612-.241.451-.571.816-.993 1.093a4.499 4.499 0 01-1.4.592c-.524.122-1.06.184-1.608.184H0V5.731h7.803zm-.351 4.972c.48 0 .878-.114 1.192-.345.312-.231.469-.604.469-1.121 0-.286-.051-.521-.151-.707a1.114 1.114 0 00-.417-.428 1.683 1.683 0 00-.603-.215 3.972 3.972 0 00-.712-.063H2.517v2.879h4.935zm.158 5.239c.267 0 .521-.025.76-.077.24-.052.453-.14.637-.267.182-.125.329-.296.44-.511.109-.213.162-.49.162-.83 0-.659-.184-1.136-.551-1.426-.367-.288-.865-.435-1.491-.435H2.517v3.546h5.093zM22.736 16.324a3.94 3.94 0 01-1.118 1.053c-.444.271-.943.47-1.494.591a7.84 7.84 0 01-1.672.178c-.647 0-1.244-.092-1.799-.271a4.13 4.13 0 01-1.47-.814 3.894 3.894 0 01-.992-1.383c-.241-.552-.362-1.198-.362-1.939 0-.712.121-1.35.362-1.913.243-.564.578-1.041 1.003-1.43a4.3 4.3 0 011.496-.893 5.6 5.6 0 011.822-.301c.731 0 1.369.131 1.918.391.549.261.997.614 1.351 1.063.352.45.606.968.762 1.556.155.59.224 1.203.209 1.843h-6.455c.032.761.268 1.338.706 1.734.44.394 1.028.589 1.76.589.547 0 1.002-.124 1.369-.372.365-.248.613-.551.738-.912h1.866a3.85 3.85 0 01-.99 1.429zm-1.595-4.61c-.36-.371-.882-.558-1.566-.558a2.43 2.43 0 00-.971.181 2.17 2.17 0 00-.688.477 1.96 1.96 0 00-.407.648 2.77 2.77 0 00-.165.703h5.12c-.083-.689-.323-1.08-.683-1.451zm-3.299-4.481h4.16v1.118h-4.16V7.233z"/></svg>
+            </a>
+            <a href="https://youtube.com/@aka_akshayji?si=Yb6J5W8AkxV3k7ya" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/akshay-chauhan-061221262/" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Profile image -->
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-line-accent"></div>
+        <div class="hero-img-wrap">
+          <div class="hero-img-frame">
+            <!-- REPLACE: swap this Unsplash photo with Akshay's actual photo -->
+            <img
+              src="images\Akshay.png"
+              alt="Akshay — Creative Designer"
+              loading="eager"
+            />
+            <div class="hero-img-overlay"></div>
+          </div>
+          <div class="hero-img-badge">
+            <div class="badge-avatar">A</div>
+            <div class="badge-text">
+              <div class="badge-name">Akshay</div>
+              <div class="badge-role">Creative Designer · Delhi, India</div>
+            </div>
+            <div class="badge-status"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ========== SERVICES STRIP ========== -->
+<section class="services-strip">
+  <div class="container">
+    <div class="services-strip-inner reveal">
+      <div class="service-strip-item">
+        <div class="service-strip-icon">🎨</div>
+        <span class="service-strip-name">Graphic Design</span>
+      </div>
+      <div class="service-strip-item">
+        <div class="service-strip-icon">🎬</div>
+        <span class="service-strip-name">2D Animation</span>
+      </div>
+      <div class="service-strip-item">
+        <div class="service-strip-icon">✨</div>
+        <span class="service-strip-name">VFX</span>
+      </div>
+      <div class="service-strip-item">
+        <div class="service-strip-icon">🌀</div>
+        <span class="service-strip-name">Motion Graphics</span>
+      </div>
+      <div class="service-strip-item">
+        <div class="service-strip-icon">⚡</div>
+        <span class="service-strip-name">Logo Design</span>
+      </div>
+      <div class="service-strip-item">
+        <div class="service-strip-icon">🎞️</div>
+        <span class="service-strip-name">Video Editing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED PROJECTS ========== -->
+<section class="featured-projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <p class="section-label reveal">Featured Work</p>
+        <h2 class="section-title reveal">Cinematic Projects</h2>
+        <p class="section-subtitle reveal">A curated selection of my most impactful work across design, motion, and visual storytelling.</p>
+      </div>
+      <a href="portfolio.html" class="btn btn-outline reveal">View All Work →</a>
+    </div>
+<!-- ========= PORTFOLIO VIDEO GRID START ========= -->
+<section class="portfolio-section">
+  <div class="portfolio-grid">
+
+    <!-- BOX 1 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Zu7OIUzzWInVoaOAPGAoKt9h84KQYme5/view?usp=sharing')">
+      <img src="images/1stvideo.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>MOTION GRAPHICS</h3>
+        <p>View My Work</p>
+
+        <div class="tags">
+          <span>After Effects</span>
+          <span>Motion Graphics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 2 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/14eg7VCvVibrbQyJbI94uEM3mDk4lwvhB/view?usp=sharing')">
+      <img src="images\2ndvideo.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>ANIMATION</h3>
+        <p>View My Work</p>
+
+        <div class="tags">
+          <span>Logo Animation</span>
+          <span>Branding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 3 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Dp6HBvgTfh1NeOhqbVdwe0OUuin1nUar/view?usp=sharing')">
+      <img src="images\3rdvideo.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>VFX</h3>
+        <p>View My Work</p>
+
+        <div class="tags">
+          <span>Food Ad</span>
+          <span>Promo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 4 -->
+    
+
+    <!-- BOX 5 -->
+  
+
+    <!-- BOX 6 -->
+    
+
+  </div>
+</section>
+
+<!-- VIDEO POPUP -->
+<div id="videoPopup" class="video-popup">
+  <div class="video-container">
+    <span class="close-btn" onclick="closeVideo()">×</span>
+
+    <iframe id="videoFrame"
+      src=""
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<style>
+body{
+  background:#0d0d14;
+  font-family:Arial, sans-serif;
+}
+
+.portfolio-section{
+  padding:40px;
+}
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:25px;
+}
+
+.portfolio-card{
+  background:#151523;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s ease;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.portfolio-card:hover{
+  transform:translateY(-8px);
+  border-color:#ff6a00;
+  box-shadow:0 0 25px rgba(255,106,0,0.35);
+}
+
+.portfolio-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.portfolio-content{
+  padding:18px;
+}
+
+.portfolio-content h3{
+  color:#fff;
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.portfolio-content p{
+  color:#b8b8b8;
+  font-size:14px;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tags span{
+  background:#ff6a00;
+  color:white;
+  font-size:12px;
+  padding:7px 12px;
+  border-radius:50px;
+}
+
+.video-popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.video-container{
+  width:85%;
+  max-width:1000px;
+  position:relative;
+}
+
+.video-container iframe{
+  width:100%;
+  height:560px;
+  border-radius:15px;
+}
+
+.close-btn{
+  position:absolute;
+  top:-45px;
+  right:0;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+</style>
+
+<script>
+function openVideo(link){
+
+  // Convert Google Drive share link to embed link
+  let videoID = "";
+
+  if(link.includes("/d/")){
+    videoID = link.split("/d/")[1].split("/")[0];
+  }
+
+  const embedLink = `https://drive.google.com/file/d/${videoID}/preview`;
+
+  document.getElementById("videoFrame").src = embedLink;
+  document.getElementById("videoPopup").style.display = "flex";
+}
+
+function closeVideo(){
+  document.getElementById("videoPopup").style.display = "none";
+  document.getElementById("videoFrame").src = "";
+}
+</script>
+<!-- ========= PORTFOLIO VIDEO GRID END ========= -->
+  </div>
+</section>
+
+<!-- ========== MARQUEE (Tools) ========== -->
+<section class="marquee-section">
+  <div class="marquee-track">
+    <!-- Duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span> After Effects</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Premiere Pro</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Photoshop</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Illustrator</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Blender</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> DaVinci Resolve</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cinema 4D</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Figma</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> After Effects</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Premiere Pro</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Photoshop</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Illustrator</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Blender</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> DaVinci Resolve</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cinema 4D</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Figma</span>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <div class="stat-number"><span class="stat-counter" data-target="120">0</span><span>+</span></div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="stat-counter" data-target="80">0</span><span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="stat-counter" data-target="5">0</span><span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="stat-counter" data-target="15">0</span><span>+</span></div>
+        <div class="stat-label">Brand Identities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label reveal">Testimonials</p>
+    <h2 class="section-title reveal">What Clients Say</h2>
+    <div class="testimonials-grid" style="margin-top:60px;">
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Akshay completely transformed our brand's visual identity. The motion graphics he created for our product launch were cinematic and unforgettable. Will definitely work with him again.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Ravi Sharma</div>
+            <div class="testimonial-role">CEO, NovaTech Startup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Exceptional work on our promotional video. Akshay's attention to detail and creative vision exceeded expectations. The VFX work was on par with premium production houses.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priya Kapoor</div>
+            <div class="testimonial-role">Marketing Director, PixelLabs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The logo and brand kit Akshay designed for us is absolutely stunning. He understood our vision instantly and delivered beyond what we imagined. A true creative professional.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Arjun Mehta</div>
+            <div class="testimonial-role">Founder, Apex Studio</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">AK<span>.</span></div>
+        <p class="footer-brand-desc">A Delhi-based creative studio specializing in visual storytelling, motion design, and brand experiences.</p>
+        <div class="footer-socials">
+          
+          <a href="https://youtube.com/@aka_akshayji?si=L-zCaJAPaZFitvNK" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/akshay-chauhan-061221262/" class="social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="services.html">Graphic Design</a>
+          <a href="services.html">Motion Graphics</a>
+          <a href="services.html">VFX</a>
+          <a href="services.html">2D Animation</a>
+          <a href="services.html">Video Editing</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <!-- REPLACE: update with real email and phone -->
+          <a href="mailto:akshaychauhan05092005@gmail.com">akshaychauhan05092005@gmail.com</a>
+          <a href="tel:+918929316123">+91 8929316123</a>
+          <a href="#">Delhi, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Akshay</span>. All rights reserved.</p>
+      <p class="footer-made">Designed & built with ♥ in Delhi</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

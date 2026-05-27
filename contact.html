@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Hire Me — Akshay, Creative Designer & Motion Artist</title>
+  <meta name="description" content="Hire Akshay for graphic design, motion graphics, VFX, 2D animation, logo design, and video editing. Based in Delhi, available worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ---- Page-specific extras ---- */
+    .contact-page-hero {
+      padding: 160px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,107,43,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Order / Package selector */
+    .package-section { background: var(--bg-secondary); padding: 100px 0; }
+    .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .package-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      position: relative;
+      transition: border-color var(--transition), transform var(--transition);
+      cursor: none;
+    }
+    .package-card:hover { border-color: var(--border-accent); transform: translateY(-6px); }
+    .package-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(255,107,43,0.06), var(--bg-card));
+    }
+    .package-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .package-name {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .package-price sub { font-size: 1rem; font-weight: 400; color: var(--text-secondary); letter-spacing: 0; vertical-align: baseline; }
+    .package-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; margin: 16px 0 28px; }
+    .package-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+    .package-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 0.83rem; color: var(--text-secondary); }
+    .package-feature::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .package-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: var(--transition-fast);
+      cursor: none;
+    }
+    .package-btn-outline { border: 1px solid var(--border); color: var(--text-secondary); }
+    .package-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .package-btn-filled { background: var(--accent); color: #fff; }
+    .package-btn-filled:hover { background: var(--accent-2); box-shadow: 0 8px 30px rgba(255,107,43,0.3); }
+
+    /* Order form extras */
+    .order-section { background: var(--bg-primary); padding: 100px 0; }
+    .order-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+    .order-info-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .order-info-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 36px; }
+    .order-steps { display: flex; flex-direction: column; gap: 24px; }
+    .order-step { display: flex; gap: 18px; }
+    .order-step-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .order-step-title { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 4px; }
+    .order-step-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* Form card */
+    .order-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+    }
+    .order-form-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .order-form-sub { font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 36px; }
+
+    /* Quick-contact strip */
+    .quick-contact-strip {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 60px 0;
+    }
+    .quick-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .quick-strip-item {
+      background: var(--bg-card);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background var(--transition-fast);
+    }
+    .quick-strip-item:hover { background: var(--bg-primary); }
+    .quick-strip-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    .quick-strip-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .quick-strip-value { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+    .quick-strip-link { font-size: 0.78rem; color: var(--accent); margin-top: 4px; }
+
+    /* Mini FAQ */
+    .contact-faq { background: var(--bg-primary); padding: 100px 0; }
+    .contact-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 60px; }
+
+    /* Availability badge */
+    .avail-section { background: var(--bg-secondary); padding: 80px 0; }
+    .avail-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 48px 56px;
+    }
+    .avail-text-block {}
+    .avail-status-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avail-dot-lg { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 12px rgba(34,197,94,0.6); animation: pulse 2s infinite; }
+    .avail-label { font-family: var(--font-mono); font-size: 0.72rem; color: #22c55e; letter-spacing: 0.1em; text-transform: uppercase; }
+    .avail-heading { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; margin-bottom: 8px; }
+    .avail-subtext { font-size: 0.88rem; color: var(--text-secondary); max-width: 380px; line-height: 1.75; }
+    .avail-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    @media (max-width: 1024px) {
+      .package-grid { grid-template-columns: 1fr 1fr; }
+      .order-grid { grid-template-columns: 1fr; gap: 48px; }
+      .quick-strip-inner { grid-template-columns: 1fr 1fr; }
+      .contact-faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .package-grid { grid-template-columns: 1fr; }
+      .order-form-card { padding: 28px; }
+      .avail-inner { padding: 32px 28px; }
+      .quick-strip-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== PAGE LOADER ========== -->
+<div id="page-loader">
+  <div class="loader-logo">AK<span>.</span></div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">AK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta active">Hire Me</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html" class="active">Contact</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="contact-page-hero">
+  <div class="container">
+    <p class="section-label reveal">Get In Touch</p>
+    <h1 class="section-title reveal">Let's Work<br/>Together<span style="color:var(--accent);">.</span></h1>
+    <p class="section-subtitle reveal" style="max-width:560px;">
+      Have a project in mind? Want a logo, a motion reel, or a full brand identity?
+      Fill out the order form below and I'll get back to you within <strong style="color:var(--text-primary);">24 hours</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ========== AVAILABILITY BANNER ========== -->
+<section class="avail-section">
+  <div class="container">
+    <div class="avail-inner reveal">
+      <div class="avail-text-block">
+        <div class="avail-status-row">
+          <span class="avail-dot-lg"></span>
+          <span class="avail-label">Currently Available for New Projects</span>
+        </div>
+        <h2 class="avail-heading">Open for Freelance Work</h2>
+        <p class="avail-subtext">
+          Whether it's a quick logo or a full
+          campaign — let's talk. Response guaranteed within 48 hours.
+        </p>
+      </div>
+      <div class="avail-actions">
+        <!-- REPLACE: update WhatsApp number (+91XXXXXXXXXX) -->
+        <a href="https://wa.me/919999999999?text=Hi%20Akshay%2C%20I%20want%20to%20discuss%20a%20project!" target="_blank" class="btn btn-primary">
+          💬 WhatsApp Me
+        </a>
+        <!-- REPLACE: update email -->
+        <a href="mailto:hello@akshay.design" class="btn btn-outline">
+          ✉️ Send Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PACKAGES / PRICING ========== -->
+<section class="package-section">
+  <div class="container">
+    <p class="section-label reveal">Pricing</p>
+    <h2 class="section-title reveal">Choose a Package</h2>
+    <p class="section-subtitle reveal">Simple, transparent pricing. No hidden fees. All packages include revisions and source files.</p>
+
+    <div class="package-grid">
+
+      <!-- Starter -->
+      <div class="package-card reveal">
+        <div class="package-name">Starter</div>
+        <!-- REPLACE: update price if needed -->
+        <div class="package-price">₹4,999 <sub>/project</sub></div>
+        <p class="package-desc">Perfect for individuals and small businesses needing a single design deliverable — fast and professional.</p>
+        <ul class="package-features">
+          <li class="package-feature">Logo design OR social media kit</li>
+          <li class="package-feature">2 design concepts</li>
+          <li class="package-feature">2 revision rounds</li>
+          <li class="package-feature">All file formats (PNG, SVG, PDF)</li>
+          <li class="package-feature">Delivery in 5–7 business days</li>
+        </ul>
+        <a href="#order-form" class="package-btn package-btn-outline">Order Starter →</a>
+      </div>
+
+      <!-- Pro — Featured -->
+      <div class="package-card featured reveal">
+        <div class="package-badge">⚡ Most Popular</div>
+        <div class="package-name">Pro</div>
+        <div class="package-price">₹14,999 <sub>/project</sub></div>
+        <p class="package-desc">The full creative package — ideal for startups and growing brands who need motion, design, and identity work.</p>
+        <ul class="package-features">
+          <li class="package-feature">Logo + brand identity system</li>
+          <li class="package-feature">Motion graphics video (up to 60s)</li>
+          <li class="package-feature">Social media template pack</li>
+          <li class="package-feature">3 revision rounds</li>
+          <li class="package-feature">Editable source files (AI, AEP)</li>
+          <li class="package-feature">Delivery in 10–14 business days</li>
+          <li class="package-feature">Priority support via WhatsApp</li>
+        </ul>
+        <a href="#order-form" class="package-btn package-btn-filled">Order Pro →</a>
+      </div>
+
+      <!-- Studio -->
+      <div class="package-card reveal">
+        <div class="package-name">Studio</div>
+        <div class="package-price">₹29,999 <sub>/project</sub></div>
+        <p class="package-desc">Full-service creative production for agencies, established brands, and campaign-level deliverables.</p>
+        <ul class="package-features">
+          <li class="package-feature">Complete brand identity + guidelines</li>
+          <li class="package-feature">VFX / 2D Animation video (up to 3 min)</li>
+          <li class="package-feature">Video editing + colour grade</li>
+          <li class="package-feature">Unlimited revisions</li>
+          <li class="package-feature">All editable source files</li>
+          <li class="package-feature">Dedicated project manager</li>
+          <li class="package-feature">Delivery in 21–30 business days</li>
+        </ul>
+        <a href="#order-form" class="package-btn package-btn-outline">Order Studio →</a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;font-size:0.82rem;color:var(--text-muted);margin-top:28px;">
+      Need something custom? <a href="#order-form" style="color:var(--accent);">Send a custom brief →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ========== ORDER / CONTACT FORM ========== -->
+<section class="order-section" id="order-form">
+  <div class="container">
+    <div class="order-grid">
+
+      <!-- Left: Info + Steps -->
+      <div class="reveal-left">
+        <p class="section-label">Place Your Order</p>
+        <h2 class="order-info-title">Tell Me About<br/>Your Project</h2>
+        <p class="order-info-text">
+          Fill out the form with as much detail as possible. The more I know about your vision,
+          the faster we can get started. Every inquiry is responded to within 24 hours.
+        </p>
+
+        <div class="order-steps">
+          <div class="order-step">
+            <div class="order-step-num">01</div>
+            <div>
+              <div class="order-step-title">Submit Your Brief</div>
+              <p class="order-step-desc">Fill in the form with your project details, budget, and timeline.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="order-step-num">02</div>
+            <div>
+              <div class="order-step-title">Get a Proposal</div>
+              <p class="order-step-desc">I'll review your brief and send a detailed proposal within 24 hours.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="order-step-num">03</div>
+            <div>
+              <div class="order-step-title">50% Advance & Kickoff</div>
+              <p class="order-step-desc">Once approved, we sign off and you pay 50% to begin production.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="order-step-num">04</div>
+            <div>
+              <div class="order-step-title">Delivery & Final Payment</div>
+              <p class="order-step-desc">Final files delivered. Remaining 50% paid on completion. Done!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact quick-links -->
+        <div style="margin-top:48px;display:flex;flex-direction:column;gap:12px;">
+          <div class="contact-info-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px 24px;display:flex;align-items:center;gap:16px;">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <!-- REPLACE: actual email -->
+              <div class="contact-info-value"><a href="mailto:hello@akshay.design" style="color:var(--text-primary);">akshaychauhan05092005@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-info-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px 24px;display:flex;align-items:center;gap:16px;">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">WhatsApp / Phone</div>
+              <!-- REPLACE: actual phone number -->
+              <div class="contact-info-value"><a href="tel:+919999999999" style="color:var(--text-primary);">+91 8929316123</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Form -->
+      <div class="reveal-right">
+        <div class="order-form-card" id="contact-form-wrap">
+          <h3 class="order-form-title">Project Brief & Order Form</h3>
+          <p class="order-form-sub">All fields marked * are required. I'll reply within 24 hours.</p>
+
+          <form id="contact-form" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name *</label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required />
+                <span class="form-error">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@email.com" required />
+                <span class="form-error">Please enter a valid email.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="company">Company / Brand</label>
+                <input class="form-input" type="text" id="company" name="company" placeholder="Your company name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="service">Service Required *</label>
+              <select class="form-select" id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option value="logo">Logo Design</option>
+                <option value="graphic">Graphic Design</option>
+                <option value="motion">Motion Graphics</option>
+                <option value="animation">2D Animation</option>
+                <option value="vfx">VFX & Compositing</option>
+                <option value="video">Video Editing</option>
+                <option value="social">Social Media Creatives</option>
+                <option value="brand">Brand Identity Package</option>
+                <option value="custom">Custom / Multiple Services</option>
+              </select>
+              <span class="form-error">Please select a service.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="budget">Budget Range *</label>
+                <select class="form-select" id="budget" name="budget" required>
+                  <option value="" disabled selected>Select budget…</option>
+                  <option value="under5k">Under ₹5,000</option>
+                  <option value="5k-10k">₹5,000 – ₹10,000</option>
+                  <option value="10k-25k">₹10,000 – ₹25,000</option>
+                  <option value="25k-50k">₹25,000 – ₹50,000</option>
+                  <option value="50k+">₹50,000+</option>
+                  <option value="discuss">Let's Discuss</option>
+                </select>
+                <span class="form-error">Please select a budget.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="deadline">Project Deadline</label>
+                <input class="form-input" type="date" id="deadline" name="deadline" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="description">Project Description *</label>
+              <textarea class="form-textarea" id="description" name="description" rows="5"
+                placeholder="Describe your project — what you need, your target audience, any reference styles, colour preferences, or anything else that helps me understand your vision…" required style="min-height:160px;"></textarea>
+              <span class="form-error">Please describe your project.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reference">Reference Links / Inspiration</label>
+              <input class="form-input" type="url" id="reference" name="reference" placeholder="https://website-you-like.com (optional)" />
+            </div>
+
+            <div class="form-group" style="display:flex;align-items:flex-start;gap:12px;margin-bottom:28px;">
+              <input type="checkbox" id="terms" name="terms" style="margin-top:3px;accent-color:var(--accent);cursor:none;" required />
+              <label for="terms" style="font-size:0.82rem;color:var(--text-secondary);line-height:1.6;cursor:none;">
+                I agree to the <a href="#" style="color:var(--accent);">terms & conditions</a> and understand a 50% advance is required to begin any project.
+              </label>
+            </div>
+
+            <button type="submit" class="form-submit">
+              <span>🚀 Submit Project Brief</span>
+            </button>
+
+          </form>
+
+          <!-- Success message (shown after submission) -->
+          <div class="form-success" id="form-success">
+            <div class="success-icon">🎉</div>
+            <h3 class="success-title">Brief Received!</h3>
+            <p class="success-text">
+              Thank you for reaching out! I've received your project brief and will review it carefully.
+              Expect a detailed proposal from me within <strong>24 hours</strong>.
+            </p>
+            <a href="portfolio.html" class="btn btn-outline" style="margin-top:28px;display:inline-flex;">Browse My Work →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUICK CONTACT STRIP ========== -->
+<section class="quick-contact-strip">
+  <div class="container">
+    <div class="quick-strip-inner reveal">
+      <div class="quick-strip-item">
+        <div class="quick-strip-icon">✉️</div>
+        <div class="quick-strip-label">Email</div>
+        <!-- REPLACE: actual email -->
+        <div class="quick-strip-value">akshaychauhan05092005@gmail.com</div>
+        <a href="mailto:hello@akshay.design" class="quick-strip-link">Send an email →</a>
+      </div>
+      <div class="quick-strip-item">
+        <div class="quick-strip-icon">💬</div>
+        <div class="quick-strip-label">WhatsApp</div>
+        <!-- REPLACE: actual WhatsApp number -->
+        <div class="quick-strip-value">+91 8929316123</div>
+        <a href="https://wa.me/919999999999" target="_blank" class="quick-strip-link">Chat on WhatsApp →</a>
+      </div>
+      <div class="quick-strip-item">
+        <div class="quick-strip-icon">🕐</div>
+        <div class="quick-strip-label">Response Time</div>
+        <div class="quick-strip-value">Within 24 Hours</div>
+        <span class="quick-strip-link">Mon–Sat, 9am–8pm IST</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOCIAL LINKS ========== -->
+<section style="padding:80px 0;background:var(--bg-primary);text-align:center;">
+  <div class="container">
+    <p class="section-label reveal" style="justify-content:center;">Find Me Online</p>
+    <h2 class="section-title reveal" style="margin-bottom:16px;">Follow My Work</h2>
+    <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:48px;" class="reveal">Stay updated with my latest projects and behind-the-scenes creative process.</p>
+
+    <div class="reveal" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <!-- REPLACE: update all social links -->
+      <a href="https://www.instagram.com/just_akshay0/" target="_blank" class="btn btn-outline" style="gap:10px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://youtube.com/@aka_akshayji?si=nfqlhj2tf2GWRORs" target="_blank" class="btn btn-outline" style="gap:10px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.linkedin.com/in/akshay-chauhan-061221262/" target="_blank" class="btn btn-outline" style="gap:10px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://www.behance.net/akshaychauhan66" target="_blank" class="btn btn-outline" style="gap:10px;">
+        🎨 Behance
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MINI FAQ ========== -->
+<section class="contact-faq">
+  <div class="container">
+    <p class="section-label reveal">Before You Reach Out</p>
+    <h2 class="section-title reveal">Quick Answers</h2>
+
+    <div class="contact-faq-grid">
+      <div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">How do I place an order? <span class="faq-icon">+</span></div>
+            <div class="faq-a">Simply fill in the project brief form above with your requirements, budget, and deadline. I'll review and send a proposal within 24 hours with pricing and timeline.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">What payment methods do you accept? <span class="faq-icon">+</span></div>
+            <div class="faq-a">I accept UPI, bank transfer, PayPal, Wise, and Razorpay. For international clients, USD/GBP/AED payments are accepted via PayPal or Wise. 50% advance required to begin.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Do you work on weekends? <span class="faq-icon">+</span></div>
+            <div class="faq-a">I work Monday to Saturday, 9am–8pm IST. For urgent projects, weekend availability can be arranged with a priority fee. Response times may be slower on Sundays.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">Can I request a custom package? <span class="faq-icon">+</span></div>
+            <div class="faq-a">Absolutely. If none of the listed packages fit your needs, just describe your project in the form. I'll put together a fully custom quote tailored to your specific requirements.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">What if I'm not happy with the result? <span class="faq-icon">+</span></div>
+            <div class="faq-a">Every package includes multiple revision rounds. I work until you're satisfied. If we genuinely can't reach a satisfying outcome, a partial refund policy applies as discussed in the agreement.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How fast can you start my project? <span class="faq-icon">+</span></div>
+            <div class="faq-a">After proposal approval and advance payment, most projects begin within 1–2 business days. Rush delivery (24–48hrs) is available for select services at an additional fee.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">AK<span>.</span></div>
+        <p class="footer-brand-desc">A Delhi-based creative studio specializing in visual storytelling, motion design, and brand experiences.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/just_akshay0/" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://youtube.com/@aka_akshayji?si=zYh8_7pD-PoPrLLC
+" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/akshay-chauhan-061221262/
+" class="social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="services.html">Graphic Design</a>
+          <a href="services.html">Motion Graphics</a>
+          <a href="services.html">VFX</a>
+          <a href="services.html">2D Animation</a>
+          <a href="services.html">Video Editing</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Get In Touch</div>
+        <div class="footer-links">
+          <!-- REPLACE: update actual contact details -->
+          <a href="mailto:hello@akshay.design">hello@akshay.design</a>
+          <a href="tel:+919999999999">+91 99999 99999</a>
+          <a href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
+          <a href="#">Delhi, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Akshay</span>. All rights reserved.</p>
+      <p class="footer-made">Designed & built with ♥ in Delhi</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

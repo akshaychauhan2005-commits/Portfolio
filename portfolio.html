@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Akshay, Creative Designer & Motion Artist</title>
+  <meta name="description" content="Portfolio of Akshay — motion graphics, VFX, graphic design, 2D animation and video editing projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo">AK<span>.</span></div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<button id="back-to-top">↑</button>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">AK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About</a>
+  <a href="services.html">Services</a><a href="portfolio.html" class="active">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ========== PORTFOLIO HERO ========== -->
+<section class="portfolio-hero">
+  <div class="container">
+    <p class="section-label reveal">Selected Work</p>
+    <h1 class="section-title reveal">Creative Portfolio</h1>
+    <p class="section-subtitle reveal">A showcase of cinematic projects across motion, design, VFX, and brand storytelling.</p>
+
+    <!-- Filters -->
+    
+
+    <!-- Masonry Portfolio Grid -->
+    <!-- VIDEO items: 1,2,3,5,6,8 · IMAGE items: 4,7,9 -->
+    <!-- REPLACE: update each <source src="..."> with your actual video file paths -->
+    <!-- ========= PORTFOLIO VIDEO GRID START ========= -->
+<section class="portfolio-section">
+  <div class="portfolio-grid">
+
+    <!-- BOX 1 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Zu7OIUzzWInVoaOAPGAoKt9h84KQYme5/view?usp=sharing')"=sharing">
+      <img src="images\1stvideo.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>Motion Graphics</h3>
+        <p>Motion graphic 3D work</p>
+
+        <div class="tags">
+          <span>After Effects</span>
+          <span>Motion Graphics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 2 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1ELuOACQX52S8lXM9hjvhsLQHHp5Z_IUl/view?usp=sharing')">
+      <img src="images/lays.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>Motion Graphics</h3>
+        <p>Lays advertisement</p>
+
+        <div class="tags">
+          <span>Animation</span>
+          <span>Branding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 3 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Iv-NEA1h8AIRSVUQJIaydpQIhg-cFYAN/view?usp=sharing')">
+      <img src="images/roto.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>VFX</h3>
+        <p>Roto using AE</p>
+
+        <div class="tags">
+          <span>After effects</span>
+          <span>VFX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 4 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1GDZFVjV03xuXj8YAWLC7Z0Wf6QA63EfQ/view?usp=sharing')">
+      <img src="images/product.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>Motion Graphics</h3>
+        <p>Product Advertisement</p>
+
+        <div class="tags">
+          <span>After effects</span>
+          <span>AD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 5 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1WU8_lhwnIWYjfue1EPlnoq592GdEgrcO/view?usp=sharing')">
+      <img src="images/sniper.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>VFX</h3>
+        <p>VFX sniper scene</p>
+
+        <div class="tags">
+          <span>VFX</span>
+          <span>Movie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX 6 -->
+    <div class="portfolio-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Dp6HBvgTfh1NeOhqbVdwe0OUuin1nUar/view?usp=sharing')">
+      <img src="images/greenscreen.png" alt="Portfolio Thumbnail">
+
+      <div class="portfolio-content">
+        <h3>VFX</h3>
+        <p>Greenscreen removal</p>
+
+        <div class="tags">
+          <span>VFX</span>
+          <span>Croma</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIDEO POPUP -->
+<div id="videoPopup" class="video-popup">
+  <div class="video-container">
+    <span class="close-btn" onclick="closeVideo()">×</span>
+
+    <iframe id="videoFrame"
+      src=""
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<style>
+body{
+  background:#0d0d14;
+  font-family:Arial, sans-serif;
+}
+
+.portfolio-section{
+  padding:40px;
+}
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:25px;
+}
+
+.portfolio-card{
+  background:#151523;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s ease;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.portfolio-card:hover{
+  transform:translateY(-8px);
+  border-color:#ff6a00;
+  box-shadow:0 0 25px rgba(255,106,0,0.35);
+}
+
+.portfolio-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.portfolio-content{
+  padding:18px;
+}
+
+.portfolio-content h3{
+  color:#fff;
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.portfolio-content p{
+  color:#b8b8b8;
+  font-size:14px;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tags span{
+  background:#ff6a00;
+  color:white;
+  font-size:12px;
+  padding:7px 12px;
+  border-radius:50px;
+}
+
+.video-popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.video-container{
+  width:85%;
+  max-width:1000px;
+  position:relative;
+}
+
+.video-container iframe{
+  width:100%;
+  height:560px;
+  border-radius:15px;
+}
+
+.close-btn{
+  position:absolute;
+  top:-45px;
+  right:0;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+</style>
+
+<script>
+function openVideo(link){
+
+  // Convert Google Drive share link to embed link
+  let videoID = "";
+
+  if(link.includes("/d/")){
+    videoID = link.split("/d/")[1].split("/")[0];
+  }
+
+  const embedLink = `https://drive.google.com/file/d/${videoID}/preview`;
+
+  document.getElementById("videoFrame").src = embedLink;
+  document.getElementById("videoPopup").style.display = "flex";
+}
+
+function closeVideo(){
+  document.getElementById("videoPopup").style.display = "none";
+  document.getElementById("videoFrame").src = "";
+}
+</script>
+<!-- ========= PORTFOLIO VIDEO GRID END ========= -->
+	  
+	  
+  </div>
+</section>
+
+<!-- ========== LIGHTBOX ========== -->
+<div id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <div class="lightbox-inner">
+    <!-- Image preview (shown for image items) -->
+    <img id="lb-img" class="lightbox-img" src="" alt="Project preview" style="display:none;" />
+    <!-- Video preview (shown for video items) -->
+    <video id="lb-video" class="lightbox-img" controls style="display:none;background:#000;">
+      <source id="lb-video-src" src="" type="video/mp4" />
+    </video>
+    <div class="lightbox-content">
+      <p class="lightbox-cat" id="lb-cat"></p>
+      <h2 class="lightbox-title" id="lb-title"></h2>
+      <p class="lightbox-desc" id="lb-desc"></p>
+      <div class="lightbox-meta">
+        <div class="lightbox-meta-row">
+          <span class="lightbox-meta-label">Year</span>
+          <span class="lightbox-meta-val" id="lb-year"></span>
+        </div>
+        <div class="lightbox-meta-row">
+          <span class="lightbox-meta-label">Software</span>
+          <span class="lightbox-meta-val" id="lb-software"></span>
+        </div>
+      </div>
+      <a href="contact.html" class="btn btn-primary" style="margin-top:32px;display:inline-flex;">Start a Project →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section style="padding:100px 0;background:var(--bg-secondary);text-align:center;">
+  <div class="container">
+    <p class="section-label reveal" style="justify-content:center;">Like What You See?</p>
+    <h2 class="section-title reveal" style="margin:0 auto 20px;">Let's Create Your<br/><span style="color:var(--accent);">Next Project</span></h2>
+    <p class="section-subtitle reveal" style="margin:0 auto 44px;">I'm currently available for new projects. Let's connect and make something extraordinary.</p>
+    <a href="contact.html" class="btn btn-primary reveal">Contact Me →</a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">AK<span>.</span></div>
+        <p class="footer-brand-desc">A Delhi-based creative studio specializing in visual storytelling, motion design, and brand experiences.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/just_akshay0/" class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.linkedin.com/in/akshay-chauhan-061221262/" class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="about.html">About</a>
+          <a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="services.html">Graphic Design</a><a href="services.html">Motion Graphics</a>
+          <a href="services.html">VFX</a><a href="services.html">Video Editing</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="mailto:hello@akshay.design">hello@akshay.design</a>
+          <a href="#">Delhi, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Akshay</span>. All rights reserved.</p>
+      <p class="footer-made">Designed & built with ♥ in Delhi</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
